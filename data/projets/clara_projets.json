@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "migration-snowflake-databricks",
+    "personne_slugs": ["clara-masse"],
+    "titre": "Migration d’outils Data et gestion de la rétention",
+    "description": "Projets menés au sein de l’équipe Data d’Ayvens, autour de la migration d’outils Data et de la gestion de la rétention des données.",
+    "resume": "Recensement des données et des cas d’usage, analyse des dépendances, développement d’une interface de visualisation et audit comparatif des règles de rétention.",
+    "contenu_md": "## Missions\n- Recensement des données et des cas d’usage liés à la migration d’outils Data.\n- Analyse des dépendances et développement d’une interface de visualisation pour faciliter la préparation et le suivi de la migration.\n- Analyse comparative des règles de rétention existantes et identification des écarts entre les référentiels documentaires et les outils utilisés.\n\n## Résultats\n- Gain de temps pour l’équipe Data.\n- Centralisation des informations.\n- Simplification du travail d’analyse et de préparation des migrations.",
+    "liens": { "github": null, "demo": null },
+    "metriques": {},
+    "images": ["migration-dependencies-redacted.png"],
+    "skills_slugs": ["snowflake", "databricks", "python"],
+    "date_realisation": "2026",
+    "contexte_id": "clara-masse-ayvens-2026",
+    "translations": {
+      "en": {
+        "titre": "Data Tools Migration and Data Retention",
+        "description": "Projects undertaken with Ayvens' Data team, focused on data-tool migration and data-retention management.",
+        "resume": "Inventory of data and use cases, dependency analysis, development of a visualisation interface, and a comparative audit of retention rules.",
+        "contenu_md": "## Work\n- Inventory data and use cases related to data-tool migration.\n- Analyse dependencies and develop a visualisation interface to support migration planning and tracking.\n- Compare existing retention rules and identify discrepancies between documentation and the tools in use.\n\n## Outcomes\n- Saved time for the Data team.\n- Centralised information.\n- Simplified migration analysis and preparation."
+      }
+    }
+  }
+]

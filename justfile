@@ -1,0 +1,37 @@
+
+
+
+set dotenv-load := true
+
+# Lister les commandes
+default:
+    @just --list
+
+# Démarrer MongoDB
+up:
+    docker compose up -d
+
+# Arrêter les bases
+down:
+    docker compose down
+
+# Repartir de bases vides
+reset:
+    docker compose down -v
+    docker compose up -d
+
+# Installer les dépendances du backend
+install:
+    cd backend ; uv sync
+
+# Lancer l'API (http://localhost:8000/docs)
+dev:
+    cd backend/src ; uv run uvicorn portfolio_api.main:app --reload --port 8000
+
+# Peupler MongoDB depuis data/
+seed:
+    cd backend/src ; uv run python -m portfolio_api.scripts.seed
+
+# Tests du backend
+test:
+    cd backend ; uv run pytest -q

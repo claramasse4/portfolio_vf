@@ -1,0 +1,342 @@
+{
+  "slug": "clara-masse",
+  "prenom": "Clara",
+  "nom": "Massé",
+  "titre": "Data engineer",
+  "accroche": "Data & IA | Digitalisation | Gestion de projets",
+  "bio": "Curieuse, polyvalente et adaptable, j’aime évoluer sur des projets variés, à la croisée de la Data et du Digital. J’ai exploré l’analyse de données, la Business Intelligence, la digitalisation, la migration d’outils Data et l’IA prédictive. J’aime découvrir de nouveaux outils, comprendre leur fonctionnement et trouver des solutions concrètes, au sein d’équipes variées. En parallèle, je m’investis dans le bénévolat et les projets associatifs.",
+  "disponibilite": "À l’écoute de nouvelles opportunités, à partir du 13 septembre 2027.",
+  "localisation": "Petit-Couronne, Normandie, France",
+  "preferences_travail": ["Sur site", "Hybride"],
+  "contacts": {
+    "github": null,
+    "linkedin": "https://www.linkedin.com/in/clara-masse-57444725c",
+    "email": "clara.masse@groupe-esigelec.org"
+  },
+  "competences": [
+    "python", "r", "java", "c", "php", "html", "sql", "mongodb", "snowflake",
+    "google-bigquery", "airflow", "dbt", "talend", "spark", "hadoop",
+    "databricks", "powerbi", "looker", "lookml", "grafana", "spotfire",
+    "docker", "power-automate", "machine-learning", "canva", "llm-locaux",
+    "developpement-api", "analyse-donnees", "apprentissage-supervise",
+    "systemes-recommandation", "statistiques", "visualisation-donnees",
+    "nosql", "neo4j", "cpp", "github", "conception-logiciels",
+    "securite-donnees", "deploiement-logiciel",
+    "outils-microsoft", "outils-google", "analyse-predictive", "gitlab",
+    "wordpress"
+  ],
+  "competences_transversales": [
+    "travail-en-equipe", "gestion-de-projet", "methodes-agiles",
+    "redaction-communication", "encadrement-enfants", "creation-jeux",
+    "communication"
+  ],
+  "langues": [
+    { "nom": "Anglais", "niveau": "B2" }
+  ],
+  "informations_complementaires": ["Permis B, véhiculée"],
+  "centres_interet": [
+    "Musique (clarinettiste)",
+    "Théâtre",
+    "Cours particuliers de mathématiques",
+    "Voyages et découverte de nouveaux horizons"
+  ],
+  "translations": {
+    "en": {
+      "titre": "Data Engineer",
+      "accroche": "Data & AI | Digital Transformation | Project Management",
+      "bio": "Curious, versatile and adaptable, I enjoy working on a variety of projects at the intersection of data and digital transformation. I have explored data analysis, business intelligence, digitalisation, data tool migrations and predictive AI. I enjoy discovering new tools, understanding how they work and finding practical solutions with diverse teams. Alongside this, I am involved in volunteering and community projects.",
+      "disponibilite": "Open to new opportunities from 13 September 2027.",
+      "localisation": "Petit-Couronne, Normandy, France",
+      "preferences_travail": ["On-site", "Hybrid"],
+      "langues": [{ "nom": "English", "niveau": "B2" }],
+      "centres_interet": [
+        "Music (clarinet)",
+        "Theatre",
+        "Private maths tutoring",
+        "Travel and discovering new horizons"
+      ]
+    }
+  },
+  "formations": [
+    {
+      "id": "clara-masse-esigelec-2027",
+      "ecole": "ESIGELEC",
+      "lieu": "Saint-Étienne-du-Rouvray",
+      "diplome": "Diplôme d’ingénieure (5e année), dominante Big Data pour la transformation du numérique",
+      "debut": "2022",
+      "fin": "2027",
+      "description": "Parcours Data à l’ESIGELEC.",
+      "modules": [
+        "Gestion de projets Data",
+        "Modélisation, exploitation et visualisation des données",
+        "Analyse et traitement de données distribuées",
+        "Intelligence artificielle : Machine Learning, modèles prédictifs et LLM",
+        "Bases de données relationnelles et NoSQL",
+        "Sécurité et gouvernance des données",
+        "Conception et développement de solutions logicielles",
+        "Conteneurisation et environnements de développement",
+        "Mathématiques appliquées",
+        "Électronique, robotique et logistique"
+      ],
+      "competences": [
+        "gestion-de-projet", "spark", "hadoop", "machine-learning", "sql",
+        "llm-locaux", "developpement-api", "analyse-donnees",
+        "visualisation-donnees", "powerbi", "databricks", "talend",
+        "apprentissage-supervise", "docker", "cpp", "html", "java", "r",
+        "python", "systemes-recommandation", "conception-logiciels",
+        "statistiques", "travail-en-equipe", "github", "mongodb", "neo4j",
+        "nosql", "securite-donnees", "deploiement-logiciel"
+      ],
+      "translations": {
+        "en": {
+          "lieu": "Saint-Étienne-du-Rouvray, France",
+          "diplome": "Engineering Degree (5th year), major in Big Data for Digital Transformation",
+          "description": "Data-focused engineering programme at ESIGELEC.",
+          "modules": [
+            "Data project management",
+            "Data modelling, management and visualisation",
+            "Distributed data analysis and processing",
+            "Artificial intelligence: machine learning, predictive models and LLMs",
+            "Relational and NoSQL databases",
+            "Data security and governance",
+            "Software solution design and development",
+            "Containerisation and development environments",
+            "Applied mathematics",
+            "Electronics, robotics and logistics"
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-afocal-bafa-2022",
+      "ecole": "AFOCAL",
+      "lieu": "France",
+      "diplome": "BAFA — animation et encadrement de jeunes enfants",
+      "debut": "2022-04",
+      "fin": "2022-08",
+      "description": "Encadrement d’un groupe d’enfants dans des situations diverses et création de jeux.",
+      "modules": ["Encadrement d’un groupe d’enfants", "Création de jeux"],
+      "competences": ["encadrement-enfants", "creation-jeux"],
+      "translations": {
+        "en": {
+          "lieu": "France",
+          "diplome": "BAFA certificate — working with and supervising young children",
+          "description": "Supervising a group of children in a range of situations and creating games.",
+          "modules": ["Supervising groups of children", "Designing games"]
+        }
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "id": "clara-masse-renault-2025",
+      "type": "alternance",
+      "structure": "Renault Group",
+      "lieu": "Cléon, Normandie, France",
+      "contrat": "Contrat en alternance",
+      "modalite_travail": "Sur site",
+      "poste": "Apprentie Data Analyste",
+      "debut": "2025-09",
+      "fin": null,
+      "missions": [
+        "Accompagner les secteurs de l’usine de Cléon sur leurs besoins Data et de digitalisation, en lien avec le terrain et le siège.",
+        "Analyse et structuration des données : requêtage, exploration et analyse de données pour répondre aux besoins métier.",
+        "Data et BI : développement de tableaux de bord et d’outils de visualisation.",
+        "Machine Learning et IA prédictive : modélisation et développement d’approches prédictives.",
+        "Digitalisation : développement et mise en place d’outils digitaux pour faciliter les activités des équipes.",
+        "Support : analyse des incidents IoT et coordination avec le siège pour leur résolution.",
+        "Résultat : gain de temps et d’argent pour les équipes et contribution à la résolution de problèmes qualité."
+      ],
+      "competences": [
+        "sql", "looker", "python", "machine-learning", "grafana", "spotfire",
+        "travail-en-equipe", "analyse-predictive", "outils-microsoft"
+      ],
+      "translations": {
+        "en": {
+          "poste": "Data Analyst Apprentice",
+          "lieu": "Cléon, Normandy, France",
+          "contrat": "Apprenticeship",
+          "modalite_travail": "On-site",
+          "missions": [
+            "Support the Cléon plant's departments with their data and digitalisation needs, working closely with on-site teams and headquarters.",
+            "Data analysis and structuring: query, explore and analyse data to address business needs.",
+            "Data and BI: develop dashboards and data visualisation tools.",
+            "Machine learning and predictive AI: build and develop predictive approaches.",
+            "Digitalisation: develop and implement digital tools to make teams' work easier.",
+            "Support: investigate IoT incidents and coordinate with headquarters to resolve them.",
+            "Outcome: save teams time and money and contribute to resolving quality issues."
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-ayvens-2026",
+      "type": "stage",
+      "structure": "Ayvens",
+      "lieu": "Amsterdam, Pays-Bas",
+      "contrat": "Stage",
+      "modalite_travail": "Sur site",
+      "poste": "Stagiaire en Data Engineering",
+      "debut": "2026-06",
+      "fin": "2026-08",
+      "missions": [
+        "Apporter un support à l’équipe Data dans le cadre de projets de migration d’outils Data et de gestion de la rétention des données.",
+        "Migration d’outils Data : recensement des données et des cas d’usage, analyse des dépendances et développement d’une interface de visualisation pour faciliter la préparation et le suivi de la migration.",
+        "Audit des règles de rétention : analyse comparative des règles existantes et identification des écarts entre les référentiels documentaires et les outils utilisés.",
+        "Résultat : gain de temps pour l’équipe Data, centralisation des informations et simplification du travail d’analyse et de préparation des migrations."
+      ],
+      "competences": ["snowflake", "databricks", "python", "gitlab", "travail-en-equipe"],
+      "translations": {
+        "en": {
+          "poste": "Data Engineering Intern",
+          "lieu": "Amsterdam, Netherlands",
+          "contrat": "Internship",
+          "modalite_travail": "On-site",
+          "missions": [
+            "Support the Data team with data-tool migration projects and data-retention management.",
+            "Data-tool migration: inventory data and use cases, analyse dependencies, and develop a visualisation interface to support migration planning and tracking.",
+            "Retention-rules audit: compare existing rules and identify discrepancies between documentation and the tools in use.",
+            "Outcome: save the Data team time, centralise information, and simplify migration analysis and preparation."
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-greif-2025",
+      "type": "stage",
+      "structure": "Greif",
+      "lieu": "Le Grand-Quevilly, Normandie, France",
+      "contrat": "Stage",
+      "modalite_travail": "Sur site",
+      "poste": "Stagiaire opératrice machine",
+      "debut": "2025-06",
+      "fin": "2025-06",
+      "missions": [
+        "Occuper un poste d’opératrice de production dans le cadre d’un stage en milieu industriel, au sein d’une ligne de fabrication de bouchons.",
+        "Conduite de machines : pilotage et surveillance des machines de production.",
+        "Contrôle qualité : réalisation de tests et vérification de la conformité des bouchons.",
+        "Suivi de production : suivi des volumes produits et contrôle de la performance.",
+        "Résultat : participation à la production industrielle de bouchons, avec une contribution directe aux objectifs de production et au respect des exigences qualité."
+      ],
+      "competences": [],
+      "translations": {
+        "en": {
+          "poste": "Machine Operator Intern",
+          "lieu": "Le Grand-Quevilly, Normandy, France",
+          "contrat": "Internship",
+          "modalite_travail": "On-site",
+          "missions": [
+            "Work as a production operator during an industrial placement on a cap-manufacturing line.",
+            "Machine operation: operate and monitor production machinery.",
+            "Quality control: carry out tests and check that caps meet specifications.",
+            "Production monitoring: track output volumes and production performance.",
+            "Outcome: contribute directly to industrial cap production targets and quality requirements."
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-bafa-2022",
+      "type": "emploi",
+      "structure": "Communauté de communes Roumois Seine",
+      "lieu": "Normandie",
+      "contrat": "CDD",
+      "modalite_travail": "Sur site",
+      "poste": "Animatrice",
+      "debut": "2022-04",
+      "fin": "2025-02",
+      "missions": [
+        "Assurer l’encadrement et l’animation d’enfants dans le cadre de mini-camps et d’accueils de loisirs.",
+        "Animation : conception et mise en place d’activités ludiques, créatives et sportives adaptées aux âges.",
+        "Encadrement : accompagnement des enfants au quotidien et animation de la vie collective.",
+        "Vie en collectivité : gestion des temps de vie quotidienne, sensibilisation à l’autonomie et au vivre-ensemble.",
+        "Résultat : encadrement et animation auprès d’environ 500 enfants au fil des différentes sessions, favorisant leur épanouissement, leur autonomie et la cohésion de groupe."
+      ],
+      "competences": [
+        "gestion-de-projet", "travail-en-equipe", "encadrement-enfants",
+        "creation-jeux"
+      ],
+      "translations": {
+        "en": {
+          "poste": "Activity Leader",
+          "structure": "Roumois Seine Community of Municipalities",
+          "lieu": "Normandy, France",
+          "contrat": "Fixed-term contract",
+          "modalite_travail": "On-site",
+          "missions": [
+            "Supervise and lead activities for children at holiday camps and after-school programmes.",
+            "Activities: design and run fun, creative and sports activities suited to different age groups.",
+            "Supervision: support children in their daily routines and lead group activities.",
+            "Community life: manage daily routines and encourage independence and respect for others.",
+            "Outcome: supervised and led activities for around 500 children across sessions, supporting their development, independence and group cohesion."
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-unicef-2024",
+      "type": "benevolat",
+      "structure": "UNICEF Normandie",
+      "lieu": "Normandie, France",
+      "contrat": "VIE/VIA",
+      "modalite_travail": "Hybride",
+      "poste": "Chargée de communication",
+      "debut": "2024-04",
+      "fin": null,
+      "missions": [
+        "Développer et assurer la communication interne et externe de l’UNICEF Normandie afin de renforcer sa visibilité et de valoriser ses actions.",
+        "Stratégie de communication : élaboration et mise en place d’un plan de communication.",
+        "Création de supports : conception de supports de communication print et digitaux.",
+        "Communication interne et externe : relais et diffusion des informations auprès des équipes, bénévoles et du grand public.",
+        "Communication digitale : gestion et actualisation des réseaux sociaux et des pages internet de l’UNICEF Normandie.",
+        "Résultat : renforcement des liens entre les bénévoles, amélioration de la centralisation et de la circulation de l’information, et développement de la visibilité de l’UNICEF Normandie auprès du public."
+      ],
+      "competences": [
+        "redaction-communication", "communication", "wordpress", "canva",
+        "travail-en-equipe", "gestion-de-projet"
+      ],
+      "translations": {
+        "en": {
+          "poste": "Communications Officer",
+          "structure": "UNICEF Normandy",
+          "lieu": "Normandy, France",
+          "contrat": "Volunteer assignment",
+          "modalite_travail": "Hybrid",
+          "missions": [
+            "Develop and deliver internal and external communications for UNICEF Normandy to strengthen its visibility and showcase its work.",
+            "Communication strategy: develop and implement a communications plan.",
+            "Content creation: design print and digital communication materials.",
+            "Internal and external communications: share information with teams, volunteers and the public.",
+            "Digital communications: manage and update UNICEF Normandy's social media and web pages.",
+            "Outcome: strengthen connections between volunteers, improve how information is centralised and shared, and increase UNICEF Normandy's visibility with the public."
+          ]
+        }
+      }
+    },
+    {
+      "id": "clara-masse-bsbg-2025",
+      "type": "benevolat",
+      "structure": "BSBG (Be Sustainable, Be Green), ESIGELEC",
+      "lieu": "Saint-Étienne-du-Rouvray",
+      "poste": "Présidente d’une association de développement durable",
+      "debut": "2025",
+      "fin": null,
+      "missions": [
+        "Piloter des projets autour du développement durable au sein de BSBG.",
+        "Coordination des membres de cette association environnementale de l’école."
+      ],
+      "competences": ["gestion-de-projet", "travail-en-equipe"],
+      "translations": {
+        "en": {
+          "poste": "President of a Sustainable Development Association",
+          "structure": "BSBG (Be Sustainable, Be Green), ESIGELEC",
+          "lieu": "Saint-Étienne-du-Rouvray, France",
+          "missions": [
+            "Lead projects focused on sustainable development at BSBG.",
+            "Coordinate members of the school's environmental association."
+          ]
+        }
+      }
+    }
+  ]
+}
