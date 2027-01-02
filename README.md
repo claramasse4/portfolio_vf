@@ -38,7 +38,7 @@ Après modification, relancer `just seed`.
 
 > `just seed` remplace le contenu des collections `personne`, `competences` et `projets` de la base MongoDB configurée. Réserver cette base au portfolio.
 
-L’API est en lecture seule ; aucun endpoint public ne permet de modifier ou supprimer les données. Les détails publiés sur les expériences professionnelles doivent rester non confidentiels et autorisés à la diffusion.
+Les endpoints de lecture restent publics. Les créations, modifications et suppressions via `/docs` nécessitent une `ADMIN_API_KEY` configurée dans `.env` ; sans cette clé, les opérations d'écriture sont désactivées. Voir [API_ROUTES.md](./API_ROUTES.md) pour la procédure et les règles de suppression. Les détails publiés sur les expériences professionnelles doivent rester non confidentiels et autorisés à la diffusion.
 
 ## Structure
 

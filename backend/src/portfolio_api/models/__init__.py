@@ -1,7 +1,7 @@
 """Pydantic models for the personal portfolio API."""
 
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class HealthResponse(BaseModel):
@@ -30,6 +30,18 @@ class Competence(BaseModel):
     mots_cles: list[str] = Field(default_factory=list)
     ordre_affichage: int = 0
     translations: dict[str, CompetenceTranslation] = Field(default_factory=dict)
+
+
+class CompetencePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    nom: str | None = None
+    categorie: str | None = None
+    type: Literal["technique", "transversale"] | None = None
+    niveau: Literal["Débutant", "Intermédiaire", "Avancé", "Expert"] | None = None
+    mots_cles: list[str] | None = None
+    ordre_affichage: int | None = None
+    translations: dict[str, CompetenceTranslation] | None = None
 
 
 # ── Parcours ─────────────────────────────────────────────────────
@@ -116,6 +128,29 @@ class Personne(BaseModel):
     informations_complementaires: list[str] = Field(default_factory=list)
     translations: dict[str, PersonneTranslation] = Field(default_factory=dict)
 
+
+class PersonnePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prenom: str | None = None
+    nom: str | None = None
+    titre: str | None = None
+    accroche: str | None = None
+    bio: str | None = None
+    disponibilite: str | None = None
+    localisation: str | None = None
+    preferences_travail: list[str] | None = None
+    contacts: Contact | None = None
+    formations: list[Formation] | None = None
+    experiences: list[Experience] | None = None
+    competences: list[str] | None = None
+    competences_transversales: list[str] | None = None
+    langues: list[Langue] | None = None
+    centres_interet: list[str] | None = None
+    informations_complementaires: list[str] | None = None
+    translations: dict[str, PersonneTranslation] | None = None
+
+
 class PersonneDetail(BaseModel):
     profil: Personne
 
@@ -142,6 +177,23 @@ class Projet(BaseModel):
     metriques: dict[str, str | int | float] = Field(default_factory=dict)
     images: list[str] = Field(default_factory=list)
     translations: dict[str, ProjetTranslation] = Field(default_factory=dict)
+
+
+class ProjetPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    titre: str | None = None
+    description: str | None = None
+    resume: str | None = None
+    contenu_md: str | None = None
+    date_realisation: str | None = None
+    contexte_id: str | None = None
+    personne_slugs: list[str] | None = None
+    skills_slugs: list[str] | None = None
+    liens: dict[str, str | None] | None = None
+    metriques: dict[str, str | int | float] | None = None
+    images: list[str] | None = None
+    translations: dict[str, ProjetTranslation] | None = None
 
 
 # ── Réponses enrichies ───────────────────────────────────────────

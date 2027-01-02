@@ -17,7 +17,12 @@
       <span id="brandName"></span>
       <span class="brand-tagline" id="headline"></span>
     </a>
-    <div class="nav-links">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu de navigation" data-i18n-aria-label="nav.menu" aria-expanded="false" aria-controls="navLinks">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+    <div class="nav-links" id="navLinks">
       <a href="#a-propos" data-i18n="nav.about">À propos</a>
       <a href="#experiences" data-i18n="nav.experience">Expérience professionnelle</a>
       <a href="#competences" data-i18n="nav.skills">Compétences</a>
@@ -58,10 +63,6 @@
             <a id="contactLinkedIn" href="#" target="_blank" rel="noopener" data-i18n="contact.loading">Chargement...</a>
           </li>
 
-          <li id="contactGitHubItem" hidden>
-            <span data-i18n="contact.github">GitHub</span>
-            <a id="contactGitHub" href="#" target="_blank" rel="noopener">Non Renseigné</a>
-          </li>
         </ul>
       </div>
     </div>

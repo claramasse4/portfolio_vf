@@ -1,10 +1,12 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response, status
 
+from portfolio_api.api.admin_auth import require_admin
 from portfolio_api.db.mongo import get_mongo_db
 from portfolio_api.repositories.projet_repo import ProjetRepository
 from portfolio_api.models import (
     Projet,
     ProjetDetail,
+    ProjetPatch,
     ProjetSimilaire,
     StatCompetenceProjet,
 )
@@ -51,3 +53,59 @@ async def read_projets_similaires(
 async def read_projet(slug: str, service: ProjetService = Depends(get_projet_service)):
     """Retourne le détail complet d'un projet avec ses compétences MongoDB."""
     return await service.get_projet_detail(slug)
+
+
+@router.post(
+    "/projets",
+    response_model=Projet,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_admin)],
+)
+async def create_projet(
+    projet: Projet,
+    service: ProjetService = Depends(get_projet_service),
+):
+    """Ajoute un projet. Requiert une clé d'administration."""
+    return await service.create_projet(projet)
+
+
+@router.put(
+    "/projets/{slug}",
+    response_model=Projet,
+    dependencies=[Depends(require_admin)],
+)
+async def replace_projet(
+    slug: str,
+    projet: Projet,
+    service: ProjetService = Depends(get_projet_service),
+):
+    """Remplace un projet complet. Le slug doit correspondre à l'URL."""
+    return await service.replace_projet(slug, projet)
+
+
+@router.patch(
+    "/projets/{slug}",
+    response_model=Projet,
+    dependencies=[Depends(require_admin)],
+)
+async def patch_projet(
+    slug: str,
+    patch: ProjetPatch,
+    service: ProjetService = Depends(get_projet_service),
+):
+    """Modifie seulement les champs fournis. Requiert une clé d'administration."""
+    return await service.patch_projet(slug, patch)
+
+
+@router.delete(
+    "/projets/{slug}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_admin)],
+)
+async def delete_projet(
+    slug: str,
+    service: ProjetService = Depends(get_projet_service),
+) -> Response:
+    """Supprime un projet. Requiert une clé d'administration."""
+    await service.delete_projet(slug)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

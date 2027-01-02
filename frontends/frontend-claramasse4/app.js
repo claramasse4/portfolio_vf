@@ -10,17 +10,17 @@ const UI_COPY = {
         "nav.education": "Formation",
         "nav.interests": "Intérêts",
         "nav.contact": "Contact",
+        "nav.menu": "Menu de navigation",
         "switch.toEnglish": "Passer en anglais",
         "switch.toFrench": "Passer en français",
         "contact.dialogLabel": "Coordonnées",
         "contact.eyebrow": "Coordonnées",
         "contact.close": "Fermer les contacts",
         "contact.title": "Entrons en contact",
-        "contact.description": "Échangeons autour d'opportunités en data engineering, analytics ou machine learning.",
+        "contact.description": "Au plaisir d'échanger autour de mon parcours, d'opportunités ou de nouveaux projets.",
         "contact.phone": "Téléphone",
         "contact.email": "Email",
         "contact.linkedin": "LinkedIn",
-        "contact.github": "GitHub",
         "contact.loading": "Chargement...",
         "contact.notProvided": "Non renseigné",
         "hero.discover": "Découvrir",
@@ -84,17 +84,17 @@ const UI_COPY = {
         "nav.education": "Education",
         "nav.interests": "Interests",
         "nav.contact": "Contact",
+        "nav.menu": "Navigation menu",
         "switch.toEnglish": "Switch to English",
         "switch.toFrench": "Switch to French",
         "contact.dialogLabel": "Contact details",
         "contact.eyebrow": "Contact",
         "contact.close": "Close contact details",
         "contact.title": "Let's get in touch",
-        "contact.description": "Get in touch to discuss opportunities in data engineering, analytics or machine learning.",
+        "contact.description": "I would be delighted to talk about my background, opportunities, or new projects.",
         "contact.phone": "Phone",
         "contact.email": "Email",
         "contact.linkedin": "LinkedIn",
-        "contact.github": "GitHub",
         "contact.loading": "Loading...",
         "contact.notProvided": "Not provided",
         "hero.discover": "Discover",
@@ -295,13 +295,6 @@ function renderContacts(contacts) {
         label: contacts.linkedin ? stripProto(contacts.linkedin) : "",
     });
 
-    const githubItem = $("contactGitHubItem");
-    if (contacts.github) {
-        setLink($("contactGitHub"), contacts.github, { label: stripProto(contacts.github) });
-        githubItem.hidden = false;
-    } else {
-        githubItem.hidden = true;
-    }
 }
 
 // ── Bio ──────────────────────────────────────────────────
@@ -543,6 +536,54 @@ function renderProjets(projets) {
     observeReveal($("projectsRail"));
 }
 
+function renderProjectContent(markdown) {
+    if (!markdown?.trim()) return null;
+
+    const blocks = [];
+    let listItems = [];
+    let paragraphLines = [];
+
+    const flushList = () => {
+        if (!listItems.length) return;
+        blocks.push(h("ul", { class: "project-detail-list" }, ...listItems));
+        listItems = [];
+    };
+    const flushParagraph = () => {
+        if (!paragraphLines.length) return;
+        blocks.push(h("p", {
+            class: "project-detail-paragraph",
+            text: paragraphLines.join(" "),
+        }));
+        paragraphLines = [];
+    };
+    const flushText = () => {
+        flushList();
+        flushParagraph();
+    };
+
+    for (const line of markdown.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        const heading = trimmed.match(/^#{1,6}\s+(.+)$/);
+        const listItem = trimmed.match(/^[-*+]\s+(.+)$/);
+
+        if (!trimmed) {
+            flushText();
+        } else if (heading) {
+            flushText();
+            blocks.push(h("h4", { class: "project-detail-heading", text: heading[1] }));
+        } else if (listItem) {
+            flushParagraph();
+            listItems.push(h("li", { text: listItem[1] }));
+        } else {
+            flushList();
+            paragraphLines.push(trimmed);
+        }
+    }
+    flushText();
+
+    return h("div", { class: "project-detail-content" }, ...blocks);
+}
+
 async function openProjet(slug) {
     const content = $("projetContent");
     content.replaceChildren(h("p", { text: t("projects.loading") }));
@@ -563,6 +604,7 @@ async function openProjet(slug) {
             h("h3", { text: p.titre }),
             p.description ? h("p", { text: p.description }) : null,
             p.resume ? h("p", { text: p.resume }) : null,
+            renderProjectContent(p.contenu_md),
 
             competencePopupButton(p.skills_slugs, true),
 
@@ -767,6 +809,29 @@ async function init() {
 }
 
 applyUiLanguage();
+const navToggle = $("navToggle");
+const navLinks = $("navLinks");
+function setNavMenuOpen(open) {
+    navToggle.setAttribute("aria-expanded", String(open));
+    navLinks.classList.toggle("open", open);
+}
+navToggle.addEventListener("click", () => {
+    setNavMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
+});
+navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+        setNavMenuOpen(false);
+    });
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        setNavMenuOpen(false);
+        navToggle.focus();
+    }
+});
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 640) setNavMenuOpen(false);
+});
 $("languageToggle").addEventListener("click", () => {
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
 });

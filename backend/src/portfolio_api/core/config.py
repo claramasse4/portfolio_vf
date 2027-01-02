@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     mongo_url: str = "mongodb://localhost:27019"
     mongo_db: str = "portfolio_final"
+    admin_api_key: str | None = None
 
     cors_origins: str = "*"
 

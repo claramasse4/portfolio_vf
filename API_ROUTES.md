@@ -2,7 +2,9 @@
 
 Base URL locale : `http://localhost:8000/api` · Swagger : `http://localhost:8000/docs`
 
-L’API est en lecture seule. Les contenus sont modifiés dans `data/`, puis importés avec `just seed`.
+La lecture publique est disponible sans authentification. Les opérations qui modifient la base nécessitent une clé `ADMIN_API_KEY` configurée dans le fichier `.env`.
+
+Pour autoriser une opération dans Swagger (`/docs`), génère une clé avec `python -c "import secrets; print(secrets.token_urlsafe(32))"`, ajoute `ADMIN_API_KEY=<clé>` dans `.env`, puis redémarre l'API. Dans `/docs`, clique sur **Authorize** et colle la clé dans le champ Bearer token. Ne partage pas cette clé et ne la committe pas.
 
 ## Santé
 
@@ -40,6 +42,13 @@ Exemple de parcours :
 
 Retourne la liste des profils.
 
+### Écriture des profils
+
+- `POST /personnes` : crée un profil complet.
+- `PUT /personnes/{slug}` : remplace le profil complet ; le `slug` du corps doit correspondre à l'URL.
+- `PATCH /personnes/{slug}` : modifie seulement les champs fournis.
+- `DELETE /personnes/{slug}` : supprime un profil. Réponse `409` si un projet le référence.
+
 ## Compétences
 
 ### `GET /competences`
@@ -53,6 +62,13 @@ Retourne une compétence et les profils, expériences, formations ou projets qui
 ### `GET /competences/stats/categories`
 
 Retourne les compétences regroupées par catégorie.
+
+### Écriture des compétences
+
+- `POST /competences` : crée une compétence.
+- `PUT /competences/{slug}` : remplace la compétence complète ; le `slug` du corps doit correspondre à l'URL.
+- `PATCH /competences/{slug}` : modifie seulement les champs fournis.
+- `DELETE /competences/{slug}` : supprime une compétence. Réponse `409` si elle est utilisée par un profil, une expérience, une formation ou un projet.
 
 ## Projets
 
@@ -72,4 +88,11 @@ Retourne un projet avec ses compétences détaillées et jusqu’à trois projet
 
 Retourne les projets similaires calculés à partir des compétences communes. `limit` est compris entre 1 et 100.
 
-Les ressources absentes retournent `404`. Les identifiants publics sont des slugs, jamais des `ObjectId`.
+### Écriture des projets
+
+- `POST /projets` : crée un projet.
+- `PUT /projets/{slug}` : remplace le projet complet ; le `slug` du corps doit correspondre à l'URL.
+- `PATCH /projets/{slug}` : modifie seulement les champs fournis.
+- `DELETE /projets/{slug}` : supprime le projet.
+
+Les créations et modifications vérifient les références aux compétences, profils et contextes de parcours ; une référence absente retourne `422`. Les ressources absentes retournent `404`. Les identifiants publics sont des slugs, jamais des `ObjectId`.

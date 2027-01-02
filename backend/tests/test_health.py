@@ -39,8 +39,22 @@ def test_portfolio_data_validates_and_references_resolve():
     )
 
 
-def test_public_content_api_is_read_only():
+def test_write_routes_are_documented_and_require_bearer_authentication():
     paths = app.openapi()["paths"]
+    writable_paths = {
+        "/api/personnes": {"post"},
+        "/api/personnes/{slug}": {"put", "patch", "delete"},
+        "/api/competences": {"post"},
+        "/api/competences/{slug}": {"put", "patch", "delete"},
+        "/api/projets": {"post"},
+        "/api/projets/{slug}": {"put", "patch", "delete"},
+    }
+
+    for path, methods in writable_paths.items():
+        assert methods.issubset(paths[path])
+        for method in methods:
+            assert paths[path][method]["security"] == [{"HTTPBearer": []}]
+
     for path, operations in paths.items():
         if path.startswith(("/api/projets", "/api/competences", "/api/personnes")):
-            assert set(operations).issubset({"get"})
+            assert set(operations).issubset({"get", "post", "put", "patch", "delete"})

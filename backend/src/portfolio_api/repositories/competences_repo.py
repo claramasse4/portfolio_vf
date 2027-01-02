@@ -14,6 +14,21 @@ class CompetenceRepository:
     async def get_by_slug_mongo(self, slug: str) -> dict | None:
         return await self.collection.find_one({"slug": slug}, {"_id": 0})
 
+    async def insert_mongo(self, document: dict) -> None:
+        await self.collection.insert_one(document)
+
+    async def replace_by_slug_mongo(self, slug: str, document: dict) -> bool:
+        result = await self.collection.replace_one({"slug": slug}, document)
+        return result.matched_count > 0
+
+    async def update_by_slug_mongo(self, slug: str, changes: dict) -> bool:
+        result = await self.collection.update_one({"slug": slug}, {"$set": changes})
+        return result.matched_count > 0
+
+    async def delete_by_slug_mongo(self, slug: str) -> bool:
+        result = await self.collection.delete_one({"slug": slug})
+        return result.deleted_count > 0
+
     async def get_stats_par_categorie_mongo(self) -> list[dict]:
         pipeline = [
             {
